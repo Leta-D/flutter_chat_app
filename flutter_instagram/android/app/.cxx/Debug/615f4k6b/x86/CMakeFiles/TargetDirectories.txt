@@ -1,0 +1,2 @@
+/Users/alex/Desktop/instamobile/releases/flutter/flutter-instagram-app/flutter_instagram/android/app/.cxx/Debug/615f4k6b/x86/CMakeFiles/edit_cache.dir
+/Users/alex/Desktop/instamobile/releases/flutter/flutter-instagram-app/flutter_instagram/android/app/.cxx/Debug/615f4k6b/x86/CMakeFiles/rebuild_cache.dir

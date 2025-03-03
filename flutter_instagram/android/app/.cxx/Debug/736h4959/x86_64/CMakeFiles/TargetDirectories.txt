@@ -1,0 +1,2 @@
+/home/biruk/Desktop/Projects/flutter_projects/flutter-instagram-clone/flutter_instagram/android/app/.cxx/Debug/736h4959/x86_64/CMakeFiles/edit_cache.dir
+/home/biruk/Desktop/Projects/flutter_projects/flutter-instagram-clone/flutter_instagram/android/app/.cxx/Debug/736h4959/x86_64/CMakeFiles/rebuild_cache.dir

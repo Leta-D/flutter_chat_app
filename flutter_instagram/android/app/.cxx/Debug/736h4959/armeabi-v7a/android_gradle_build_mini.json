@@ -1,0 +1,20 @@
+{
+  "buildFiles": [
+    "/home/biruk/Downloads/flutter/packages/flutter_tools/gradle/src/main/groovy/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/biruk/Android/Sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/home/biruk/Desktop/Projects/flutter_projects/flutter-instagram-clone/flutter_instagram/android/app/.cxx/Debug/736h4959/armeabi-v7a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/biruk/Android/Sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/home/biruk/Desktop/Projects/flutter_projects/flutter-instagram-clone/flutter_instagram/android/app/.cxx/Debug/736h4959/armeabi-v7a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {}
+}
