@@ -1,0 +1,128 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:instaflutter/instagram/instagram_app_config.dart';
+import 'package:instaflutter/core/utils/helper.dart';
+import 'package:instaflutter/instagram/ui/auth/login/login_screen.dart';
+import 'package:instaflutter/instagram/ui/auth/signup/sign_up_screen.dart';
+import 'package:instaflutter/instagram/ui/auth/welcome/welcome_bloc.dart';
+
+class WelcomeScreen extends StatelessWidget {
+  const WelcomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider<WelcomeBloc>(
+      create: (context) => WelcomeBloc(),
+      child: Builder(
+        builder: (context) {
+          return Scaffold(
+            body: BlocListener<WelcomeBloc, WelcomeInitial>(
+              listener: (context, state) {
+                switch (state.pressTarget) {
+                  case WelcomePressTarget.login:
+                    push(context, const LoginScreen());
+                    break;
+                  case WelcomePressTarget.signup:
+                    push(context, const SignUpScreen());
+                    break;
+                  default:
+                    break;
+                }
+              },
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
+                    child: Image.asset(
+                      'assets/images/instagram_welcome_image.png',
+                      color: const Color(colorPrimary),
+                      fit: BoxFit.cover,
+                      width: 150,
+                      height: 150,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(
+                        left: 16, top: 32, right: 16, bottom: 8),
+                    child: const Text(
+                      'Welcome to $appName',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          color: Color(colorPrimary),
+                          fontSize: 24.0,
+                          fontWeight: FontWeight.bold),
+                    ).tr(),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 40, vertical: 16),
+                    child: const Text(
+                      'Stay in touch with your best friends.',
+                      style: TextStyle(fontSize: 18),
+                      textAlign: TextAlign.center,
+                    ).tr(),
+                  ),
+                  Padding(
+                    padding:
+                        const EdgeInsets.only(right: 40.0, left: 40.0, top: 40),
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(colorPrimary),
+                        textStyle: const TextStyle(color: Colors.white),
+                        padding: const EdgeInsets.only(top: 12, bottom: 12),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(25.0),
+                            side: const BorderSide(color: Color(colorPrimary))),
+                      ),
+                      child: const Text(
+                        'Log In',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold),
+                      ).tr(),
+                      onPressed: () {
+                        context.read<WelcomeBloc>().add(LoginPressedEvent());
+                      },
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(
+                        right: 40.0, left: 40.0, top: 20, bottom: 20),
+                    child: TextButton(
+                      onPressed: () {
+                        context.read<WelcomeBloc>().add(SignupPressedEvent());
+                      },
+                      style: ButtonStyle(
+                        padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
+                          const EdgeInsets.only(top: 12, bottom: 12),
+                        ),
+                        shape: WidgetStateProperty.all<OutlinedBorder>(
+                          RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(25.0),
+                            side: const BorderSide(
+                              color: Color(colorPrimary),
+                            ),
+                          ),
+                        ),
+                      ),
+                      child: const Text(
+                        'Sign Up',
+                        style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: Color(colorPrimary)),
+                      ).tr(),
+                    ),
+                  )
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

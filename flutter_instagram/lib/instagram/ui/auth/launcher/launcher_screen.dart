@@ -1,0 +1,51 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:instaflutter/core/utils/helper.dart';
+import 'package:instaflutter/instagram/ui/auth/authentication_bloc.dart';
+import 'package:instaflutter/instagram/ui/auth/onboarding/on_boarding_screen.dart';
+import 'package:instaflutter/instagram/ui/auth/welcome/welcome_screen.dart';
+import 'package:instaflutter/instagram/ui/container/container_screen.dart';
+
+class LauncherScreen extends StatefulWidget {
+  const LauncherScreen({super.key});
+
+  @override
+  State<LauncherScreen> createState() => _LauncherScreenState();
+}
+
+class _LauncherScreenState extends State<LauncherScreen> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<AuthenticationBloc>().add(CheckFirstRunEvent());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: BlocListener<AuthenticationBloc, AuthenticationState>(
+        listener: (context, state) {
+          switch (state.authState) {
+            case AuthState.firstRun:
+              pushReplacement(context, const OnBoardingScreen());
+              break;
+            case AuthState.authenticated:
+              pushReplacement(
+                context,
+                ContainerWrapperWidget(currentUser: state.user!),
+              );
+              break;
+            case AuthState.unauthenticated:
+              pushReplacement(context, const WelcomeScreen());
+              break;
+          }
+        },
+        child: const Center(
+          child: CircularProgressIndicator.adaptive(
+            backgroundColor: Colors.white,
+          ),
+        ),
+      ),
+    );
+  }
+}
