@@ -1,16 +1,25 @@
-# simple_to_do_app
+# instaflutter
+Instaflutter project.
 
-A Flutter project on creating simple to-do app that can be used to trace daily taskes
+## Setup Flutter
 
-## Getting Started
+1. Install Flutter SDK from [Flutter's official website](https://docs.flutter.dev/get-started)
+2. Add Flutter to your system PATH
+3. Run `flutter doctor` to verify installation and dependencies
+4. Set up your preferred IDE (Android Studio/VS Code) with Flutter plugins
 
-This project is a starting point for a Flutter application.
+## Run the Project
 
-A few resources to get you started if this is your first Flutter project:
+1. Run `flutter pub get` to install dependencies
+2. Connect a device or start an emulator
+3. Run `flutter run` to start the app
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Key Resources
+- [Detailed Get Started instructions](https://instaflutter.com/docs/getting-started-with-flutter)
+- [Deploying your firebase functions](https://instaflutter.com/docs/tutorials/how-to-deploy-your-firebase-functions)
+- [How to seed your firebase backend](https://instaflutter.com/docs/tutorials/how-to-seed-data)
+- [Understanding the file structure](https://instaflutter.com/docs/development/file-structure)
+- [Understanding the core modules used in our apps](https://instaflutter.com/docs/core-modules)
+- [How to seed your firebase backend](https://instaflutter.com/docs/tutorials/how-to-seed-data)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+For more detailed documentation and guides, visit the [Flutter documentation](https://docs.flutter.dev/).
